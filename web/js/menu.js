@@ -34,11 +34,11 @@ export function createMenu(root, helpData, options) {
     <h2>Setup</h2>
     <div class="field" data-key="map"><label>Map <button type="button" class="info" aria-label="About map">i</button></label>
       <select id="cfg-map"></select></div>
-    <div class="field" data-key="n_zombies"><label>Zombies <button type="button" class="info">i</button></label>
+    <div class="field" data-key="n_zombies"><label><span class="swatch z"></span>Zombies <button type="button" class="info">i</button></label>
       <input id="cfg-zombies" type="number" min="1" value="1" /></div>
-    <div class="field" data-key="n_humans"><label>Humans <button type="button" class="info">i</button></label>
+    <div class="field" data-key="n_humans"><label><span class="swatch h"></span>Humans <button type="button" class="info">i</button></label>
       <input id="cfg-humans" type="number" min="0" value="4" /></div>
-    <div class="field" data-key="n_healers"><label>Healers <button type="button" class="info">i</button></label>
+    <div class="field" data-key="n_healers"><label><span class="swatch d"></span>Healers <button type="button" class="info">i</button></label>
       <input id="cfg-healers" type="number" min="0" value="1" /></div>
     <div class="field" data-key="max_rounds"><label>Rounds <button type="button" class="info">i</button></label>
       <input id="cfg-rounds" type="number" min="1" value="60" /></div>
@@ -47,21 +47,24 @@ export function createMenu(root, helpData, options) {
     <div class="field" data-key="seed"><label>Seed <button type="button" class="info">i</button></label>
       <div class="row"><input id="cfg-seed" type="number" value="0" />
       <button type="button" id="cfg-seed-rand" class="secondary">Random</button></div></div>
-    <div class="field" data-key="vision_radius"><label>Vision radius <button type="button" class="info">i</button></label>
-      <div class="row"><input id="cfg-vision" type="range" min="0" max="12" value="0" />
-      <span id="cfg-vision-label">Off</span></div></div>
-    <div class="field" data-key="hidden_roles"><label class="check"><input id="cfg-hidden" type="checkbox" /> Hidden roles
-      <button type="button" class="info">i</button></label></div>
-    <div class="field" data-key="search_depth"><label>Search depth <button type="button" class="info">i</button></label>
-      <input id="cfg-depth" type="number" min="1" max="3" value="2" /></div>
-    <div class="field" data-key="zombie_ai"><label>Zombie AI <button type="button" class="info">i</button></label>
-      <select id="cfg-zombie-ai"></select></div>
-    <div class="field" data-key="human_ai"><label>Human AI <button type="button" class="info">i</button></label>
-      <select id="cfg-human-ai"></select></div>
-    <div class="field" data-key="healer_ai"><label>Healer AI <button type="button" class="info">i</button></label>
-      <select id="cfg-healer-ai"></select></div>
-    <div class="field hidden" data-key="heuristic" id="heuristic-field"><label>Heuristic <button type="button" class="info">i</button></label>
-      <select id="cfg-heuristic"></select></div>
+    <details class="advanced">
+      <summary>Advanced settings</summary>
+      <div class="field" data-key="vision_radius"><label>Vision radius <button type="button" class="info">i</button></label>
+        <div class="row"><input id="cfg-vision" type="range" min="0" max="12" value="0" />
+        <span id="cfg-vision-label">Off</span></div></div>
+      <div class="field" data-key="hidden_roles"><label class="check"><input id="cfg-hidden" type="checkbox" /> Hidden roles
+        <button type="button" class="info">i</button></label></div>
+      <div class="field" data-key="search_depth"><label>Search depth <button type="button" class="info">i</button></label>
+        <input id="cfg-depth" type="number" min="1" max="3" value="2" /></div>
+      <div class="field" data-key="zombie_ai"><label><span class="swatch z"></span>Zombie AI <button type="button" class="info">i</button></label>
+        <select id="cfg-zombie-ai"></select></div>
+      <div class="field" data-key="human_ai"><label><span class="swatch h"></span>Human AI <button type="button" class="info">i</button></label>
+        <select id="cfg-human-ai"></select></div>
+      <div class="field" data-key="healer_ai"><label><span class="swatch d"></span>Healer AI <button type="button" class="info">i</button></label>
+        <select id="cfg-healer-ai"></select></div>
+      <div class="field hidden" data-key="heuristic" id="heuristic-field"><label>Heuristic <button type="button" class="info">i</button></label>
+        <select id="cfg-heuristic"></select></div>
+    </details>
     <p id="cfg-error" class="form-error hidden"></p>
     <button type="button" id="cfg-start" class="primary">Start</button>
     <button type="button" id="cfg-reset" class="secondary">Reset to defaults</button>

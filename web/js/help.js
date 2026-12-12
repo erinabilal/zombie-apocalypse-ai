@@ -170,61 +170,61 @@ export function tipForSetting(helpData, key) {
 export function renderRulesTab(root) {
   root.innerHTML = `
     <h2>Game rules</h2>
-    <p class="rules-lead">A turn-based maze. <strong>Zombies</strong> (green, Z) try to infect every human-team agent before time runs out.
-    <strong>Humans</strong> (blue, H) try to survive. The <strong>healer</strong> (white with red cross, +) can cure an adjacent zombie back into a human when cooldown is ready. Healers count as humans for winning.</p>
+    <p class="rules-lead">A turn-based maze. <strong>Zombies</strong> (green) try to infect every human-team agent before time runs out.
+    <strong>Humans</strong> (blue) try to survive. The <strong>healer</strong> (white circle, red cross) can cure an adjacent zombie back into a human when cooldown is ready. Healers count as humans for winning.</p>
 
     <div class="rules-grid">
       <figure class="rules-card">
         <svg viewBox="0 0 240 150" width="100%" aria-label="Infection diagram">
           <defs>
             <marker id="arrowInf" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-              <path d="M0,0 L6,3 L0,6 Z" fill="#e8edf7"/>
+              <path d="M0,0 L6,3 L0,6 Z" fill="#1a1a1a"/>
             </marker>
           </defs>
-          <rect width="240" height="150" rx="8" fill="#121826"/>
+          <rect width="240" height="150" rx="8" fill="#f4f4f4"/>
           <rect x="20" y="30" width="40" height="40" fill="#d9e0ea" stroke="#2b3347"/>
           <rect x="60" y="30" width="40" height="40" fill="#d9e0ea" stroke="#2b3347"/>
           <rect x="100" y="30" width="40" height="40" fill="#d9e0ea" stroke="#2b3347"/>
-          <circle cx="40" cy="50" r="14" fill="#3ecf8e"/><text x="40" y="54" text-anchor="middle" fill="#062416" font-size="11" font-weight="700">Z0</text>
-          <circle cx="120" cy="50" r="14" fill="#4d8dff"/><text x="120" y="54" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">H1</text>
-          <path d="M56 50 H100" stroke="#e8edf7" stroke-width="2" marker-end="url(#arrowInf)"/>
-          <text x="120" y="100" text-anchor="middle" fill="#9aa6bf" font-size="12">Orthogonally adjacent</text>
-          <text x="120" y="118" text-anchor="middle" fill="#9aa6bf" font-size="12">→ infect after every action</text>
-          <text x="120" y="138" text-anchor="middle" fill="#7a869e" font-size="11">Chain infection possible in one action</text>
+          <circle cx="40" cy="50" r="14" fill="#2f8f3a"/><text x="40" y="54" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Z0</text>
+          <circle cx="120" cy="50" r="14" fill="#1d4e89"/><text x="120" y="54" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">H1</text>
+          <path d="M56 50 H100" stroke="#1a1a1a" stroke-width="2" marker-end="url(#arrowInf)"/>
+          <text x="120" y="100" text-anchor="middle" fill="#5a5a5a" font-size="12">Orthogonally adjacent</text>
+          <text x="120" y="118" text-anchor="middle" fill="#5a5a5a" font-size="12">→ infect after every action</text>
+          <text x="120" y="138" text-anchor="middle" fill="#5a5a5a" font-size="11">Chain infection possible in one action</text>
         </svg>
         <figcaption><strong>Infection.</strong> Checked after every individual action. One move can infect several humans. An infected healer becomes a zombie.</figcaption>
       </figure>
 
       <figure class="rules-card">
         <svg viewBox="0 0 240 150" width="100%" aria-label="Healing diagram">
-          <rect width="240" height="150" rx="8" fill="#121826"/>
-          <circle cx="70" cy="55" r="16" fill="#f4f4f4" stroke="#b00020" stroke-width="3"/>
-          <text x="70" y="60" text-anchor="middle" fill="#b00020" font-size="16" font-weight="700">+</text>
-          <circle cx="140" cy="55" r="16" fill="#3ecf8e"/><text x="140" y="59" text-anchor="middle" fill="#062416" font-size="11" font-weight="700">Z</text>
-          <text x="105" y="30" text-anchor="middle" fill="#e8edf7" font-size="12">cooldown = 0</text>
-          <path d="M90 55 H120" stroke="#e8edf7" stroke-width="2" marker-end="url(#arrowInf)"/>
+          <rect width="240" height="150" rx="8" fill="#f4f4f4"/>
+          <circle cx="70" cy="55" r="16" fill="#f4f4f4" stroke="#c62828" stroke-width="3"/>
+          <text x="70" y="60" text-anchor="middle" fill="#c62828" font-size="16" font-weight="700">+</text>
+          <circle cx="140" cy="55" r="16" fill="#2f8f3a"/><text x="140" y="59" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Z</text>
+          <text x="105" y="30" text-anchor="middle" fill="#1a1a1a" font-size="12">cooldown = 0</text>
+          <path d="M90 55 H120" stroke="#1a1a1a" stroke-width="2" marker-end="url(#arrowInf)"/>
           <rect x="50" y="88" width="140" height="14" rx="3" fill="#333"/>
-          <rect x="50" y="88" width="140" height="14" rx="3" fill="#3ecf8e"/>
-          <text x="120" y="122" text-anchor="middle" fill="#9aa6bf" font-size="12">Heal: face zombie, do not move</text>
-          <text x="120" y="140" text-anchor="middle" fill="#7a869e" font-size="11">STAY never heals · next heal at T+cooldown</text>
+          <rect x="50" y="88" width="140" height="14" rx="3" fill="#2f8f3a"/>
+          <text x="120" y="122" text-anchor="middle" fill="#5a5a5a" font-size="12">Heal: face zombie, do not move</text>
+          <text x="120" y="140" text-anchor="middle" fill="#5a5a5a" font-size="11">STAY never heals · next heal at T+cooldown</text>
         </svg>
         <figcaption><strong>Healing.</strong> Only the healer. Direction into an adjacent zombie while ready. Cooldown ticks at the start of the healer’s own turns.</figcaption>
       </figure>
 
       <figure class="rules-card">
         <svg viewBox="0 0 240 150" width="100%" aria-label="Turn order diagram">
-          <rect width="240" height="150" rx="8" fill="#121826"/>
-          <text x="120" y="28" text-anchor="middle" fill="#e8edf7" font-size="13" font-weight="600">One round</text>
-          <rect x="20" y="44" width="50" height="36" rx="6" fill="#3ecf8e33" stroke="#3ecf8e"/>
-          <text x="45" y="66" text-anchor="middle" fill="#e8edf7" font-size="11">id 0</text>
-          <rect x="85" y="44" width="50" height="36" rx="6" fill="#4d8dff33" stroke="#4d8dff"/>
-          <text x="110" y="66" text-anchor="middle" fill="#e8edf7" font-size="11">id 1</text>
+          <rect width="240" height="150" rx="8" fill="#f4f4f4"/>
+          <text x="120" y="28" text-anchor="middle" fill="#1a1a1a" font-size="13" font-weight="600">One round</text>
+          <rect x="20" y="44" width="50" height="36" rx="6" fill="#2f8f3a33" stroke="#2f8f3a"/>
+          <text x="45" y="66" text-anchor="middle" fill="#1a1a1a" font-size="11">id 0</text>
+          <rect x="85" y="44" width="50" height="36" rx="6" fill="#1d4e8933" stroke="#1d4e89"/>
+          <text x="110" y="66" text-anchor="middle" fill="#1a1a1a" font-size="11">id 1</text>
           <rect x="150" y="44" width="50" height="36" rx="6" fill="#f4f4f433" stroke="#f4f4f4"/>
-          <text x="175" y="66" text-anchor="middle" fill="#e8edf7" font-size="11">id 2…</text>
-          <path d="M70 62 H85" stroke="#9aa6bf" stroke-width="2"/>
-          <path d="M135 62 H150" stroke="#9aa6bf" stroke-width="2"/>
-          <text x="120" y="110" text-anchor="middle" fill="#9aa6bf" font-size="12">Ascending id order</text>
-          <text x="120" y="130" text-anchor="middle" fill="#7a869e" font-size="11">Infected/healed agents skip rest of round</text>
+          <text x="175" y="66" text-anchor="middle" fill="#1a1a1a" font-size="11">id 2…</text>
+          <path d="M70 62 H85" stroke="#5a5a5a" stroke-width="2"/>
+          <path d="M135 62 H150" stroke="#5a5a5a" stroke-width="2"/>
+          <text x="120" y="110" text-anchor="middle" fill="#5a5a5a" font-size="12">Ascending id order</text>
+          <text x="120" y="130" text-anchor="middle" fill="#5a5a5a" font-size="11">Infected/healed agents skip rest of round</text>
         </svg>
         <figcaption><strong>Turns.</strong> Every agent acts once per round in ascending id order unless skipped after infection or healing.</figcaption>
       </figure>

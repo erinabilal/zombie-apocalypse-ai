@@ -20,8 +20,8 @@ export function renderBarChart(canvas, rows, metric, title) {
       datasets: [{
         label: title,
         data: rows.map((r) => r[metric]),
-        backgroundColor: "#3ecf8e99",
-        borderColor: "#3ecf8e",
+        backgroundColor: "#1d4e8999",
+        borderColor: "#1d4e89",
         borderWidth: 1,
       }],
     },
@@ -29,13 +29,13 @@ export function renderBarChart(canvas, rows, metric, title) {
       responsive: true,
       plugins: {
         legend: { display: false },
-        title: { display: true, text: title, color: "#e8edf7" },
+        title: { display: true, text: title, color: "#1a1a1a" },
       },
       scales: {
-        x: { ticks: { color: "#9aa6bf" }, grid: { color: "#2b3347" } },
+        x: { ticks: { color: "#5a5a5a" }, grid: { color: "#e0e0e0" } },
         y: {
-          ticks: { color: "#9aa6bf" },
-          grid: { color: "#2b3347" },
+          ticks: { color: "#5a5a5a" },
+          grid: { color: "#e0e0e0" },
         },
       },
     },

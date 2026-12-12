@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=1024" />
-  <title>Zombie Apocalypse AI</title>
+  <title>ZomSim</title>
   <link rel="stylesheet" href="css/style.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
 </head>
 <body>
   <div id="loading" class="loading" role="status">
     <div class="loading-card">
-      <h1>Zombie Apocalypse AI</h1>
+      <h1>ZomSim</h1>
       <p id="loading-msg">Loading Python runtime (Pyodide)…</p>
       <div class="loading-bar"><div id="loading-bar-fill"></div></div>
       <p class="hint">First load can take several seconds. Desktop browsers only (Chrome, Edge, Firefox, Safari).</p>
@@ -20,7 +20,7 @@
 
   <div id="shell" class="shell hidden">
     <header class="topbar">
-      <div class="brand">Zombie Apocalypse AI</div>
+      <div class="brand">ZomSim</div>
       <nav class="tabs" role="tablist" aria-label="Main">
         <button type="button" class="tab-btn active" data-tab="play" role="tab" aria-selected="true">Play</button>
         <button type="button" class="tab-btn" data-tab="compare" role="tab">Compare</button>
@@ -28,6 +28,11 @@
         <button type="button" class="tab-btn" data-tab="rules" role="tab">Rules</button>
         <button type="button" class="tab-btn" data-tab="help" role="tab">Help</button>
       </nav>
+      <div class="winbtns" aria-hidden="true">
+        <span class="win-min"></span>
+        <span class="win-max"></span>
+        <span class="win-close"></span>
+      </div>
     </header>
 
     <section id="tab-play" class="tab-panel">
@@ -47,7 +52,7 @@
           </div>
         </div>
         <aside class="panel hud-panel">
-          <h2>HUD</h2>
+          <h2>Status</h2>
           <div id="hud"></div>
           <h3>Event log</h3>
           <ul id="event-log"></ul>

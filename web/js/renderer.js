@@ -1,9 +1,9 @@
 /** Canvas renderer with optional vision dimming and belief heat map. */
 
 const ROLE_STYLE = {
-  zombie: { fill: "#3ecf8e", letter: "Z" },
-  human: { fill: "#4d8dff", letter: "H" },
-  healer: { fill: "#f4f4f4", letter: "+", text: "#b00020" },
+  zombie: { fill: "#2f8f3a", letter: "Z", text: "#ffffff" },
+  human: { fill: "#1d4e89", letter: "H", text: "#ffffff" },
+  healer: { fill: "#ffffff", letter: "+", text: "#c62828" },
 };
 
 /**
@@ -49,14 +49,15 @@ export function drawBoard(canvas, mapInfo, state, opts = {}) {
       const tile = mapInfo.cells[y][x];
       const key = `${x},${y}`;
       if (tile.wall) {
-        ctx.fillStyle = "#2a2f3a";
+        ctx.fillStyle = "#2c2c2c";
         ctx.fillRect(x * cell, y * cell, cell, cell);
       } else {
-        const shade = Math.min(0.45, (tile.cost - 1) * 0.12);
-        ctx.fillStyle = `rgb(${217 - shade * 80}, ${224 - shade * 60}, ${234 - shade * 40})`;
+        const shade = Math.min(0.35, (tile.cost - 1) * 0.1);
+        const base = 236 - shade * 70;
+        ctx.fillStyle = `rgb(${base}, ${base}, ${base})`;
         ctx.fillRect(x * cell, y * cell, cell, cell);
         if (tile.cost > 1) {
-          ctx.fillStyle = "rgba(20,30,40,0.35)";
+          ctx.fillStyle = "#5a5a5a";
           ctx.font = `${Math.max(8, cell * 0.32)}px sans-serif`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
@@ -82,7 +83,7 @@ export function drawBoard(canvas, mapInfo, state, opts = {}) {
     const r = cell * 0.36;
     let fill = style.fill;
     if (anim && anim.id === agent.id) {
-      fill = anim.kind === "infect" ? "#3ecf8e" : "#4d8dff";
+      fill = anim.kind === "infect" ? "#2f8f3a" : "#1d4e89";
     }
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -90,17 +91,18 @@ export function drawBoard(canvas, mapInfo, state, opts = {}) {
     ctx.fill();
     if (selectedId === agent.id) {
       ctx.lineWidth = 3;
-      ctx.strokeStyle = "#ffd27a";
+      ctx.strokeStyle = "#1a1a1a";
     } else {
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = "#0b1020";
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = agent.role === "healer" ? "#9a9a9a" : "#1a1a1a";
     }
     ctx.stroke();
-    ctx.fillStyle = style.text || "#0b1020";
-    ctx.font = `bold ${Math.max(10, cell * 0.3)}px sans-serif`;
+    ctx.fillStyle = style.text || "#ffffff";
+    ctx.font = `600 ${Math.max(10, cell * 0.28)}px "Segoe UI", sans-serif`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(`${style.letter}${agent.id}`, cx, cy);
+    const label = agent.role === "healer" ? "+" : `${style.letter}${agent.id}`;
+    ctx.fillText(label, cx, cy);
 
     if (agent.role === "healer") {
       const barW = cell * 0.7;
@@ -113,7 +115,7 @@ export function drawBoard(canvas, mapInfo, state, opts = {}) {
         ctx.fillStyle = "#e35d6a";
         ctx.fillRect(bx, by, barW * Math.min(1, agent.cooldown / 5), barH);
       } else {
-        ctx.fillStyle = "#3ecf8e";
+        ctx.fillStyle = "#1d4e89";
         ctx.fillRect(bx, by, barW, barH);
       }
     }
