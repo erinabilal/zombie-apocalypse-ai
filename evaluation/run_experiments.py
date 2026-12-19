@@ -67,7 +67,7 @@ def run_experiment(
 
 def build_parser() -> argparse.ArgumentParser:
     """Argument parser for `python -m evaluation.run_experiments`."""
-    parser = argparse.ArgumentParser(description="Run a Zombie Apocalypse AI experiment")
+    parser = argparse.ArgumentParser(description="Run a ZomSim experiment")
     parser.add_argument(
         "--experiment",
         required=True,

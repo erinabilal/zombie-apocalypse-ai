@@ -1,4 +1,4 @@
-"""Command-line entry point: headless runs, --compare and --desktop."""
+"""Command-line entry point: headless runs and --compare."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ class CliError(Exception):
 
 def build_parser() -> argparse.ArgumentParser:
     """Create the argument parser for the headless CLI."""
-    parser = argparse.ArgumentParser(description="Zombie Apocalypse AI")
+    parser = argparse.ArgumentParser(description="ZomSim")
     parser.add_argument("--map", dest="map_path", default="maps/small.txt")
     parser.add_argument("--zombies", type=int, default=1)
     parser.add_argument("--humans", type=int, default=4)
@@ -37,7 +37,6 @@ def build_parser() -> argparse.ArgumentParser:
         choices=["manhattan", "euclidean", "maze"],
     )
     parser.add_argument("--quiet", action="store_true")
-    parser.add_argument("--desktop", action="store_true")
     parser.add_argument("--compare", action="store_true")
     parser.add_argument(
         "--compare-role",
@@ -99,8 +98,6 @@ def _first_ai(value: str) -> str:
 
 def config_from_args(args: argparse.Namespace) -> GameConfig:
     """Build a validated GameConfig from parsed CLI arguments."""
-    if args.desktop:
-        raise CliError("--desktop is not implemented yet (optional step 11)")
     # In compare mode the varied role may be a comma list; store the first as baseline.
     zombie_ai = _first_ai(args.zombie_ai)
     human_ai = _first_ai(args.human_ai)

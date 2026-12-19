@@ -1,4 +1,4 @@
-# Zombie Apocalypse AI
+# ZomSim
 
 Multi-agent infection and survival in a maze. A turn-based, Pac-Man style grid game where zombies try to
 infect every human before the time limit, humans try to survive, and a healer can cure zombies. Every agent
@@ -10,7 +10,6 @@ Artificial Intelligence course project by Erina Bilal and Maidah Tariq.
 ## Live site
 
 **https://erinabilal.github.io/zombie-apocalypse-ai/**
-
 
 ## Game rules
 
@@ -64,7 +63,10 @@ python -m http.server 8000
 
 Open **http://localhost:8000** (do not open `index.html` via `file://`).
 
-Tabs: **Play** (setup, overlays, keyboard manual), **Compare**, **Results**, **Rules**, **Help**.
+The page is **ZomSim**. Tabs: **Play**, **Compare**, **Results**, **Rules**, **Help**.
+On Play, map and counts stay visible. Vision, AIs, and the other later settings are under **Advanced settings**.
+
+A longer walkthrough is in [docs/WEBSITE.md](docs/WEBSITE.md). How the files fit together is in [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
 ### Experiments
 
@@ -80,6 +82,7 @@ python tools/export_results.py                           # → web/data/results/
 ```bash
 python -m rl.train --role human --map maps/small.txt --episodes 2000 --out rl/models/human_small.json
 python tools/export_models.py                            # → web/data/models/
+python tools/export_results.py                           # also writes the learning curve if results/human_small_curve.csv exists
 ```
 
 A trained `human_small` table is already shipped under `rl/models/` and `web/data/models/`.

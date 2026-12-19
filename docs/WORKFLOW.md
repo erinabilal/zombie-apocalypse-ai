@@ -109,8 +109,7 @@ The Results tab does not call Python. `app.js` fetches `web/data/results/index.j
 
 - `environment.py` — one learning agent, everyone else on a fixed policy. Turns an observation into a small state key and computes the reward from `GameConfig`.
 - `q_learning.py` — the table, epsilon decay, one training update, and JSON save/load.
-- `train.py` — the training command.
-- `selfplay.py` — a short training pass for each role. The main trained file shipped with the project is `rl/models/human_small.json`.
+- `train.py` — the training command. It writes the Q-table, a `.meta.json` summary, and a learning-curve CSV under `results/`. The shipped table is `rl/models/human_small.json`.
 
 ### `evaluation/`
 
@@ -126,9 +125,8 @@ The Results tab does not call Python. `app.js` fetches `web/data/results/index.j
 - `results/` — CSVs and summaries from experiments. Most of this is local output.
 - `tests/` — `unittest` modules. They import the packages above and do not start the website.
 - `tools/build_web.py` — bundle and `maps.json`.
-- `tools/export_results.py` — experiment summaries into `web/data/results/`.
+- `tools/export_results.py` — experiment summaries into `web/data/results/`. If `results/human_small_curve.csv` is present, it also writes the Q-learning curve JSON used by the Results tab.
 - `tools/export_models.py` — Q-tables into `web/data/models/`.
-- `tools/_export_curve.py` — writes the Q-learning curve JSON used by the Results tab.
 
 ### `web/`
 
